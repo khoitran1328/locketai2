@@ -22,7 +22,6 @@ DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [URL Rewrite]
-# CHUYỂN HƯỚNG YÊU CẦU TẠO ẢNH AI VỀ SERVER RENDER CỦA BẠN
 ^https?:\/\/(us-central1-locket-4252a\.cloudfunctions\.net|api\.locketcamera\.com)\/generateFilteredImage https://locketai-bnul.onrender.com/generateFilteredImage 307
 
 [Header Rewrite]
@@ -46,11 +45,10 @@ DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [Script]
 # GỌI SCRIPT XỬ LÝ VIP
-locket_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/loket-AI-test/refs/heads/main/mkhoilocket.js
-locket_fb = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/loket-AI-test/refs/heads/main/mkhoilocket.js
-
+locket_rc = type=http-response,pattern=^https?:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers),requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/loket-AI-test/main/mkhoilocket.js
+locket_fb = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/loket-AI-test/main/mkhoilocket.js
 [Host]
 firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
 
 [MITM]
-hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, [LINK_RENDER_CUA_BAN]
+hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, https://locketai-bnul.onrender.com
